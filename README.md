@@ -11,6 +11,7 @@ body {
 }
 
 header {
+    
     background-color: #c62828;
     color: white;
     text-align: center;
