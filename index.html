@@ -69,6 +69,41 @@ footer {
     text-align: center;
     padding: 15px;
     color: gray;
+    * {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  width: 100%;
+}
+
+section {
+  width: 100%;
+  margin: 15px auto;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+}
+
+@media (max-width: 600px) {
+  header {
+    flex-wrap: wrap;
+    justify-content: flex-start;
+  }
+
+  nav {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  section {
+    padding: 15px;
+  }
+    }
 }
 </style>
 </head>
