@@ -113,7 +113,7 @@ footer {
 }
 
 /* Mobile Screen */
-@media (max-width: 600px) {
+@media (max-width: 480px) {
     header {
         flex-wrap: wrap;
     }
@@ -213,11 +213,11 @@ footer {
     <form onsubmit="return submitForm()">
 
         <label>Full Name</label>
-        <input type="text" placeholder="Enter your name" required>
+        <input type="text" placeholder="Enter your name" required><br>
 
         <label>Phone Number</label>
         <input type="tel" placeholder="Enter mobile number"
-        pattern="[0-9]{10}" required>
+        pattern="[0-9]{10}" required><br>
 
         <label>Age</label>
         <input type="number" min="18" max="65" required>
