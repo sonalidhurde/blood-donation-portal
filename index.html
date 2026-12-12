@@ -1,5 +1,4 @@
-
-<!DOCTYPE html>
+>
 <html>
 <head>
 <title>Blood Donation Portal</title>
@@ -9,8 +8,9 @@
 * {
     box-sizing: border-box;
 }
+
 body {
-    font-family: "Times New Roman", serif;
+    font-family: Roman, sans-serif;
     background-color: #fff0f3;
     margin: 0;
 }
@@ -60,9 +60,6 @@ section {
     width: 95%;
     border-radius: 10px;
     
-}
-p{
-    color:black;
 }
 h2, h3 {
     color: #c62828;
@@ -152,8 +149,8 @@ footer {
     <a href="#about">About</a>
     <a href="#requirements">Requirements</a>
     <a href="#contact">Contact Us</a>
-    <a href="#camps">Camps</a>
     <a href="#register">Register</a>
+    <a href="#camps">Camps</a>
 </nav>
 
 <!-- Home -->
@@ -194,7 +191,9 @@ footer {
         <li><b>15 Jan 2027</b> - Shegaon, 10 AM to 4 PM</li>
         <li><b>14 Jun 2027</b> - World Blood Donor Day Camp</li>
     </ul>
+    </section>
     <h3>Did You Know?</h3>
+
     <ul>
         <li>One donation can save up to three lives.</li>
         <li>Donating takes about 10 to 15 minutes.</li>
@@ -212,9 +211,7 @@ footer {
     <p>Address: Shri Sant Gajanan Maharaj
     College of Engineering, Shegaon</p>
 </section>
-<h2>Select Camp Date</h2>
-    <input type="date">
-</section><br><br>
+
 <!-- Registration Form -->
 <section id="register">
     <h2>Register as a Blood Donor</h2>
@@ -230,7 +227,6 @@ footer {
 
         <label>Age</label>
         <input type="number" min="18" max="65" required>
-        <button type="submit">Submit</button>
 
         <label>Blood Group</label>
         <select required>
@@ -256,10 +252,16 @@ footer {
         <p>Donated blood before?</p>
         <input type="radio" name="donate" value="Yes" required> Yes
         <input type="radio" name="donate" value="No"> No
+
         <p>Interested in donation certificate?</p>
         <input type="radio" name="certificate" value="Yes" required> Yes
         <input type="radio" name="certificate" value="No"> No
-    <br><br>
+
+        <br><br>
+<section id="calendar">
+    <h2>Select Camp Date</h2>
+    <input type="date">
+</section>
         <button type="submit">Submit</button>
 
     </form>
