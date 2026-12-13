@@ -19,9 +19,49 @@ body {
     background-color: #FFF8F0;
     margin: 0;
 }
+ /* Header */{
+	 <header>
+    width: 100%;
+    min-height: 110px;
+    padding: 25px 15px;
+    box-sizing: border-box;
+}
 
-/* Header */
-header {
+/* Navigation Bar */
+nav {
+    width: 100%;
+    min-height: 55px;
+    box-sizing: border-box;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    padding: 10px;
+}
+
+/* Registration Form Centre */
+#register {
+    width: 90%;
+    max-width: 500px;
+    margin: 30px auto;
+    text-align: center;
+}
+
+/* Mobile View */
+@media (max-width: 600px) {
+    header, nav {
+        width: 100%;
+    }
+
+    nav a {
+        padding: 8px;
+    }
+
+    #register {
+        width: 92%;
+        margin: 20px auto;
+    }
+}
     background-color: #999999;
     color: #ffffff;
     display: flex;
@@ -33,7 +73,7 @@ header {
 
 header img {
     width: 80px;
-    height: 80px;
+    height:80px;
     border-radius: 50%;
     object-fit: circular;
 }
