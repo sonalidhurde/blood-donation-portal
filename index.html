@@ -165,11 +165,62 @@ footer {
 }
 
 /* Mobile Screen */
-@media (max-width: 600px) {
+@media screen and (max-width: 600px) {
+
+    body {
+        font-family: "Times New Roman", serif;
+        font-size: 12px;
+        line-height: 1.5;
+        overflow-x: hidden;
+    }
 
     header {
         flex-wrap: wrap;
     }
+
+    header h2 {
+        font-size: 16px;
+    }
+
+    nav {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    .container {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 10px;
+        width: 100%;
+    }
+
+    section {
+        width: 95%;
+        margin: 10px auto;
+        padding: 12px;
+        font-size: 12px;
+    }
+
+    section h2 {
+        font-size: 16px;
+    }
+
+    section p, section li {
+        font-size: 12px;
+    }
+
+    button {
+        width: fit-content;
+        font-size: 14px;
+        padding: 2px 5px;
+    }
+
+    img {
+        max-width: 100%;
+        height: auto;
+    }
+}
 
     nav {
         display: flex;
