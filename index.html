@@ -1,13 +1,10 @@
-
 <!DOCTYPE html>
 <html>
 <head>
-
 <title>Blood Donation Portal</title>
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="color-scheme" content="light dark">
-
+<meta name="color- scheme" content="light only">
 <style>
 
 /* Universal */
@@ -15,52 +12,18 @@
     box-sizing: border-box;
 }
 
-/* Light Mode */
-:root {
-    color-scheme: light;
-    --bg: #FFF8F0;
-    --text: #222222;
-    --section: #93032E;
-    --heading: #FFFF99;
-    --header: #999999;
-    --nav: #151515;
-    --sidebar: #999999;
-    --input-bg: #FFFFFF;
-    --input-text: #222222;
-    --border: #777777;
-}
-
-/* Dark Mode */
-@media (prefers-color-scheme: dark) {
-    :root {
-        color-scheme: dark;
-        --bg: #121212;
-        --text: #FFFFFF;
-        --section: #292929;
-        --heading: #FFFF99;
-        --header: #333333;
-        --nav: #000000;
-        --sidebar: #333333;
-        --input-bg: #222222;
-        --input-text: #FFFFFF;
-        --border: #888888;
-    }
-}
-
 /* Body */
 body {
     font-family: "Times New Roman", Times, serif;
-    font-size: 12px;
-    line-height: 1.5;
-    color: var(--text);
-    background-color: var(--bg);
+    color: #ffffff;
+    background-color: #FFF8F0;
     margin: 0;
 }
 
 /* Header */
 header {
-    background-color: var(--header);
-    color: white;
+    background-color: #999999;
+    color: #ffffff;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -69,48 +32,45 @@ header {
 }
 
 header img {
-    width: 70px;
-    height: 70px;
+    width: 80px;
+    height: 80px;
     border-radius: 50%;
-    object-fit: cover;
+    object-fit: circular;
 }
 
 header h2 {
     color: white;
-    font-size: 16px;
     margin: 0;
 }
 
-/* Navigation Bar */
+/* Navigation */
 nav {
-    background-color: var(--nav);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    flex-wrap: wrap;
-    gap: 8px;
-    padding: 12px;
+    background-color: #151515;
+    text-align: center;
+    padding: 15px;
 }
 
 nav a {
-    color: white;
+    color: #ffffff;
+    margin: 10px;
     text-decoration: none;
     font-weight: bold;
-    padding: 8px 12px;
-    border-radius: 5px;
+    padding: 8px;
 }
 
 nav a:hover {
     background-color: #8B1E2D;
     color: white;
+    border-radius: 5px;
 }
 
-/* Main */
+/* Main Content */
 main {
     width: 100%;
+    padding: 1px 0;
 }
 
-/* Main Grid */
+/* First Sections - Grid */
 .main-grid {
     display: grid;
     grid-template-columns: repeat(4, 1fr);
@@ -119,20 +79,16 @@ main {
     margin: 20px auto;
 }
 
-/* Common Sections */
+/* Common Section Styling */
 section {
-    background-color: var(--section);
-    color: white;
+    background-color: #93032e;
     padding: 20px;
     border-radius: 10px;
     margin: 0;
-    text-align: justify;
 }
 
-section h2, section h3 {
-    color: var(--heading);
-    font-size: 16px;
-    text-align: left;
+h2, h3 {
+    color: #ffff99;
 }
 
 /* Images */
@@ -142,7 +98,7 @@ section img {
     border-radius: 10px;
 }
 
-/* Registration Grid */
+/* Registration and Sidebar Grid */
 .bottom-grid {
     display: grid;
     grid-template-columns: 4fr 1fr;
@@ -151,70 +107,43 @@ section img {
     margin: 20px auto;
 }
 
-/* Registration Heading */
-#register h2 {
-    font-size: 14px;
-}
-
-/* Form Labels */
-label {
-    display: inline-block;
-    margin-top: 5px;
-}
-
-/* Input Fields */
-input:not([type="radio"]), select {
-    width: 95%;
-    padding: 9px;
-    margin: 6px 0;
-    border: 1px solid var(--border);
-    border-radius: 5px;
-    background-color: var(--input-bg);
-    color: var(--input-text);
-}
-
-/* Radio Buttons */
-input[type="radio"] {
-    margin: 8px 5px;
-}
-
-/* Calendar */
-#calendar {
-    margin: 12px 0;
-    padding: 10px;
-}
-
-#calendar h2 {
-    font-size: 14px;
-}
-
-/* Buttons */
-button {
-    background-color: #330099;
-    color: white;
-    padding: 6px 15px;
-    border: none;
-    width: auto;
-    border-radius: 5px;
-    cursor: pointer;
-    font-family: inherit;
-    font-size: 12px;
-    margin: 5px 5px 5px 0;
-}
-
-button:hover {
-    background-color: #8B1E2D;
-}
-
 /* Sidebar */
 .sidebar {
-    background-color: var(--sidebar);
-    color: white;
+    background-color: #999999;
+	color: #ffffff;
     padding: 20px;
     border-radius: 10px;
 }
 
-/* Contact */
+/* Form */
+input:not([type="radio"]), select {
+    width: 95%;
+    padding: 10px;
+    margin: 8px 0;
+    border: 1px solid #330033;
+    border-radius: 5px;
+}
+
+input[type="radio"] {
+    margin: 10px 5px;
+}
+
+/* Button */
+button {
+    background-color: #330099;
+    color: white;
+    padding: 12px;
+    border: none;
+    width: 100%;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+button:hover {
+    background-color: #99ccff;
+}
+
+/* Contact Section */
 .contact {
     width: 95%;
     margin: 20px auto;
@@ -222,23 +151,10 @@ button:hover {
 
 /* Footer */
 footer {
-    background-color: var(--header);
+    background-color: #999999;
     color: white;
     text-align: center;
     padding: 15px;
-}
-
-/* Tablet Screen */
-@media (max-width: 900px) {
-
-    .main-grid {
-        grid-template-columns: repeat(2, 1fr);
-    }
-
-    .bottom-grid {
-        grid-template-columns: 2fr 1fr;
-    }
-
 }
 
 /* Mobile Screen */
@@ -246,30 +162,24 @@ footer {
 
     header {
         flex-wrap: wrap;
-        text-align: center;
     }
 
     nav {
         display: flex;
-        flex-direction: row;
         flex-wrap: wrap;
         justify-content: center;
-        gap: 5px;
     }
 
     nav a {
-        padding: 7px 9px;
-        margin: 2px;
+        margin: 8px;
     }
 
     .main-grid {
         grid-template-columns: 1fr;
-        width: 95%;
     }
 
     .bottom-grid {
         grid-template-columns: 1fr;
-        width: 95%;
     }
 
     section {
@@ -277,18 +187,9 @@ footer {
         padding: 15px;
     }
 
-    .sidebar {
-        width: 100%;
-    }
-
     .contact {
         width: 95%;
     }
-
-    input:not([type="radio"]), select {
-        width: 100%;
-    }
-
 }
 
 </style>
@@ -299,25 +200,19 @@ footer {
 <!-- Header -->
 <header>
 
-    <img src="blood-logo.png" alt="Blood Donation Logo">
-
+<img src="C:\Users\ASUS\OneDrive\Desktop\New folder\Blood transfusion Organ donation logo png image.png" alt="Blood Donation Logo">
     <h2>Blood Donation Portal</h2>
 
 </header>
 
-<!-- Navigation Bar -->
+<!-- Navigation -->
 <nav>
 
     <a href="#home">Home</a>
-
     <a href="#about">About</a>
-
     <a href="#requirements">Requirements</a>
-
     <a href="#Campdates">Camp Dates</a>
-
     <a href="#contact">Contact Us</a>
-
     <a href="#register">Register</a>
 
 </nav>
@@ -359,17 +254,11 @@ footer {
             <h2>Requirements to Donate</h2>
 
             <ul>
-
                 <li>Age between 18 and 65 years</li>
-
                 <li>Weight at least 45 kg</li>
-
                 <li>Healthy and free from fever</li>
-
                 <li>At least 3 months gap since last donation</li>
-
                 <li>Haemoglobin level of 12.5 g/dL or more</li>
-
             </ul>
 
         </section>
@@ -380,27 +269,43 @@ footer {
             <h2>Upcoming Blood Donation Camps 📅</h2>
 
             <ul>
-
-                <li>
-                    <b>20 Dec 2026</b> -
-                    College Campus, 10 AM to 4 PM
-                </li>
-
-                <li>
-                    <b>15 Jan 2027</b> -
-                    Shegaon, 10 AM to 4 PM
-                </li>
-
-                <li>
-                    <b>14 Jun 2027</b> -
-                    World Blood Donor Day Camp
-                </li>
-
+                <li><b>20 Dec 2026</b> - College Campus, 10 AM to 4 PM</li>
+                <li><b>15 Jan 2027</b> - Shegaon, 10 AM to 4 PM</li>
+                <li><b>14 Jun 2027</b> - World Blood Donor Day Camp</li>
             </ul>
 
         </section>
 
     </div>
+	<!-- Did You Know Sidebar -->
+        <aside class="sidebar">
+
+            <h3>Did You Know?</h3>
+
+            <ul>
+                <li>One donation can save up to three lives.</li>
+
+                <li>Donating takes about 10 to 15 minutes.</li>
+
+                <li>Your body replaces donated blood.</li>
+            </ul>
+
+		</aside>
+	<!-- Contact Us -->
+    <section id="contact" class="contact">
+
+        <h2>Contact Us</h2>
+
+        <p>Phone: 9699760896</p>
+
+        <p>Email: bloodportal@example.com</p>
+
+        <p>
+            Address: Shri Sant Gajanan Maharaj
+            College of Engineering, Shegaon
+        </p>
+
+	</section>
 
     <!-- Registration and Sidebar -->
     <div class="bottom-grid">
@@ -413,27 +318,19 @@ footer {
             <form onsubmit="return submitForm()">
 
                 <label>Full Name</label><br>
-
-                <input type="text"
-                placeholder="Enter your name" required><br>
+                <input type="text" placeholder="Enter your name" required><br>
 
                 <label>Phone Number</label><br>
-
-                <input type="tel"
-                placeholder="Enter mobile number"
+                <input type="tel" placeholder="Enter mobile number"
                 pattern="[0-9]{10}" required><br>
 
                 <label>Age</label><br>
-
-                <input type="number"
-                min="18" max="65" required><br>
+                <input type="number" min="18" max="65" required><br>
 
                 <label>Blood Group</label><br>
 
                 <select required>
-
                     <option value="">Select</option>
-
                     <option>A+</option>
                     <option>A-</option>
                     <option>B+</option>
@@ -442,60 +339,64 @@ footer {
                     <option>O-</option>
                     <option>AB+</option>
                     <option>AB-</option>
-
                 </select><br>
 
                 <label>Email</label><br>
-
-                <input type="email"
-                placeholder="Enter email" required><br>
+                <input type="email" placeholder="Enter email" required><br>
 
                 <label>Weight (kg)</label><br>
-
-                <input type="number"
-                min="1" placeholder="Enter weight" required><br>
+                <input type="number" min="1" placeholder="Enter weight" required><br>
 
                 <label>Height (cm)</label><br>
-
-                <input type="number"
-                min="1" placeholder="Enter height" required><br>
+                <input type="number" min="1" placeholder="Enter height" required><br>
 
                 <p>Donated blood before?</p>
 
-                <input type="radio"
-                name="donate" value="Yes" required> Yes
+                <input type="radio" name="donate" value="Yes" required> Yes
 
-                <input type="radio"
-                name="donate" value="No"> No
+                <input type="radio" name="donate" value="No"> No<br>
 
                 <p>Interested in donation certificate?</p>
 
-                <input type="radio"
-                name="certificate" value="Yes" required> Yes
+                <input type="radio" name="certificate" value="Yes" required> Yes
 
-                <input type="radio"
-                name="certificate" value="No"> No
+                <input type="radio" name="certificate" value="No"> No
 
                 <br>
 
-                <!-- Camp Date -->
-                <div id="calendar">
-
+                <section id="calendar">
                     <h2>Select Camp Date</h2>
+                    <input type="date">
+                </section>
 
-                    <input type="date" required>
-
-                </div>
-
-                <!-- Submit and Reset -->
                 <button type="submit">Submit</button>
-
-                <button type="reset">Reset</button>
 
             </form>
 
         </section>
-	</div>
-</main></body></html>
+	</div>   
+</main>
 
-        
+<!-- Footer -->
+<footer>
+
+    Blood Donation Portal - SSGMCE Blood Donation Camp@2026
+
+</footer>
+
+<!-- JavaScript -->
+<script>
+
+function submitForm() {
+
+    alert("Registration Successful!");
+
+    return false;
+
+
+}
+
+</script>
+
+</body>
+	</html>
