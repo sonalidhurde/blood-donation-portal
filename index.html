@@ -3,22 +3,29 @@
 <head>
 <title>Blood Donation Portal</title>
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="color-scheme" content="light only">
+
 <style>
+
+/* Universal */
 * {
     box-sizing: border-box;
 }
 
+/* Body */
 body {
-    font-family: Roman, sans-serif;
-    background-color: #fff0f3;
+    font-family: "Times New Roman", Times, serif;
+    color: #ffffff;
+    font-size: 12px;
+    line-height: 1.5;
+    text-align: justify
+    background-color: #FFF8F0;
     margin: 0;
 }
 
 /* Header */
 header {
-    background-color: #c62828;
-    color: white;
+    background-color: #999999;
+    color: #ffffff;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -27,42 +34,64 @@ header {
 }
 
 header img {
-    width: 55px;
-    height: 55px;
+    width: 80px;
+    height: 80px;
     border-radius: 50%;
-    object-fit: cover;
+    object-fit: circular;
 }
 
 header h2 {
     color: white;
+ font-size: 16px;
     margin: 0;
 }
 
 /* Navigation */
 nav {
-    background-color: white;
+    background-color: #151515;
     text-align: center;
     padding: 15px;
 }
 
 nav a {
-    color: #c62828;
+    color: #ffffff;
     margin: 10px;
     text-decoration: none;
     font-weight: bold;
+    padding: 8px;
 }
 
-/* Sections */
-section {
-    background-color: white;
-    margin: 20px auto;
-    padding: 20px;
-    width: 95%;
-    border-radius: 10px;
-    
+nav a:hover {
+    background-color: #8B1E2D;
+    color: white;
+    border-radius: 5px;
 }
+
+/* Main Content */
+main {
+    width: 100%;
+    padding: 1px 0;
+}
+
+/* First Sections - Grid */
+.main-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+    width: 95%;
+    margin: 20px auto;
+}
+
+/* Common Section Styling */
+section {
+    background-color: #93032e;
+    padding: 20px;
+    border-radius: 10px;
+    margin: 0;
+}
+
 h2, h3 {
-    color: #c62828;
+    color: #ffff99;
 }
 
 /* Images */
@@ -72,36 +101,61 @@ section img {
     border-radius: 10px;
 }
 
+/* Registration and Sidebar Grid */
+.bottom-grid {
+    display: grid;
+    grid-template-columns: 4fr 1fr;
+    gap: 20px;
+    width: 95%;
+    margin: 20px auto;
+}
+
+/* Sidebar */
+.sidebar {
+    background-color: #999999;
+	color: #ffffff;
+    padding: 20px;
+    border-radius: 10px;
+}
+
 /* Form */
 input:not([type="radio"]), select {
     width: 95%;
     padding: 10px;
     margin: 8px 0;
-    border: 1px solid pink;
+    border: 1px solid #330033;
     border-radius: 5px;
 }
 
 input[type="radio"] {
     margin: 10px 5px;
 }
-label {
-    display: block;
-}
+
 /* Button */
-button[type="submit"] {
-    width: 100px;
-    padding: 8px;
+button {
+    background-color: #330099;
+    color: white;
     font-size: 14px;
-    display: block;
-    margin: auto;
+    padding: 12px;
+    border: none;
+    width: 100%;
+    border-radius: 5px;
+    cursor: pointer;
 }
+
 button:hover {
-    background-color: #8e0000;
+    background-color: #99ccff;
+}
+
+/* Contact Section */
+.contact {
+    width: 95%;
+    margin: 20px auto;
 }
 
 /* Footer */
 footer {
-    background-color: #c62828;
+    background-color: #999999;
     color: white;
     text-align: center;
     padding: 15px;
@@ -109,6 +163,7 @@ footer {
 
 /* Mobile Screen */
 @media (max-width: 600px) {
+
     header {
         flex-wrap: wrap;
     }
@@ -123,11 +178,24 @@ footer {
         margin: 8px;
     }
 
+    .main-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .bottom-grid {
+        grid-template-columns: 1fr;
+    }
+
     section {
-        width: 95%;
+        width: 100%;
         padding: 15px;
     }
+
+    .contact {
+        width: 95%;
+    }
 }
+
 </style>
 </head>
 
@@ -135,147 +203,195 @@ footer {
 
 <!-- Header -->
 <header>
-    <img src="logo.png-1.jpg" alt="Blood Donation Logo">
 
+<img src="C:\Users\ASUS\OneDrive\Desktop\New folder\Blood transfusion Organ donation logo png image.png" alt="Blood Donation Logo">
     <h2>Blood Donation Portal</h2>
+
 </header>
 
 <!-- Navigation -->
 <nav>
+
     <a href="#home">Home</a>
     <a href="#about">About</a>
     <a href="#requirements">Requirements</a>
+    <a href="#Campdates">Camp Dates</a>
     <a href="#contact">Contact Us</a>
-    <a href="#camps">Camps</a>
     <a href="#register">Register</a>
+
 </nav>
 
-<!-- Home -->
-<section id="home">
-    <h2>Donate Blood, Save Lives.</h2>
+<!-- Main Content -->
+<main>
 
-    <p>One donation can save up to three lives.
-    Register as a donor today!</p>
-</section>
+    <!-- First Sections -->
+    <div class="main-grid">
 
-<!-- About -->
-<section id="about">
-    <h2>About Us</h2>
+        <!-- Home -->
+        <section id="home">
 
-    <p>The Blood Donation Portal connects people
-    who want to donate blood with those who need it.
-    It helps patients find donors quickly.</p>
-</section>
+            <h2>Donate Blood, Save Lives.</h2>
 
-<!-- Requirements -->
-<section id="requirements">
-    <h2>Requirements to Donate</h2>
+            <p>
+                One donation can save up to three lives.
+                Register as a donor today!
+            </p>
 
-    <ul>
-        <li>Age between 18 and 65 years</li>
-        <li>Weight at least 45 kg</li>
-        <li>Healthy and free from fever</li>
-        <li>At least 3 months gap since last donation</li>
-        <li>Haemoglobin level of 12.5 g/dL or more</li>
-    </ul>
-</section>
+        </section>
 
-<section>
-    <section id="camps">
-    <h2>Upcoming Blood Donation Camps 📅</h2>
-    <ul>
-        <li><b>20 Dec 2026</b> - College Campus, 10 AM to 4 PM</li>
-        <li><b>15 Jan 2027</b> - Shegaon, 10 AM to 4 PM</li>
-        <li><b>14 Jun 2027</b> - World Blood Donor Day Camp</li>
-    </ul>
+        <!-- About -->
+        <section id="about">
+
+            <h2>About Us</h2>
+
+            <p>
+                The Blood Donation Portal connects people
+                who want to donate blood with those who need it.
+                It helps patients find donors quickly.
+            </p>
+
+        </section>
+
+        <!-- Requirements -->
+        <section id="requirements">
+
+            <h2>Requirements to Donate</h2>
+
+            <ul>
+                <li>Age between 18 and 65 years</li>
+                <li>Weight at least 45 kg</li>
+                <li>Healthy and free from fever</li>
+                <li>At least 3 months gap since last donation</li>
+                <li>Haemoglobin level of 12.5 g/dL or more</li>
+            </ul>
+
+        </section>
+
+        <!-- Camp Dates -->
+        <section id="Campdates">
+
+            <h2>Upcoming Blood Donation Camps 📅</h2>
+
+            <ul>
+                <li><b>20 Dec 2026</b> - College Campus, 10 AM to 4 PM</li>
+                <li><b>15 Jan 2027</b> - Shegaon, 10 AM to 4 PM</li>
+                <li><b>14 Jun 2027</b> - World Blood Donor Day Camp</li>
+            </ul>
+
+        </section>
+
+    </div>
+
+    <!-- Registration and Sidebar -->
+    <div class="bottom-grid">
+
+        <!-- Registration Form -->
+        <section id="register">
+
+            <h2>Register as a Blood Donor</h2>
+
+            <form onsubmit="return submitForm()">
+
+                <label>Full Name</label><br>
+                <input type="text" placeholder="Enter your name" required><br>
+
+                <label>Phone Number</label><br>
+                <input type="tel" placeholder="Enter mobile number"
+                pattern="[0-9]{10}" required><br>
+
+                <label>Age</label><br>
+                <input type="number" min="18" max="65" required><br>
+
+                <label>Blood Group</label><br>
+
+                <select required>
+                    <option value="">Select</option>
+                    <option>A+</option>
+                    <option>A-</option>
+                    <option>B+</option>
+                    <option>B-</option>
+                    <option>O+</option>
+                    <option>O-</option>
+                    <option>AB+</option>
+                    <option>AB-</option>
+                </select><br>
+
+                <label>Email</label><br>
+                <input type="email" placeholder="Enter email" required><br>
+
+                <label>Weight (kg)</label><br>
+                <input type="number" min="1" placeholder="Enter weight" required><br>
+
+                <label>Height (cm)</label><br>
+                <input type="number" min="1" placeholder="Enter height" required><br>
+
+                <p>Donated blood before?</p>
+
+                <input type="radio" name="donate" value="Yes" required> Yes
+
+                <input type="radio" name="donate" value="No"> No<br>
+
+                <p>Interested in donation certificate?</p>
+
+                <input type="radio" name="certificate" value="Yes" required> Yes
+
+                <input type="radio" name="certificate" value="No"> No
+
+                <br>
+
+                <section id="calendar">
+                    <h2>Select Camp Date</h2>
+                    <input type="date">
+                </section>
+
+                <button type="submit">Submit</button>
+
+            </form>
+
+        </section>
+
+        <!-- Did You Know Sidebar -->
+        <aside class="sidebar">
+
+            <h3>Did You Know?</h3>
+
+     <ul>
+             <li>One donation can save up to three lives.</li>
+
+                <li>Donating takes about 10 to 15 minutes.</li>
+
+                <li>Your body replaces donated blood.</li>
+            </ul>
+        </aside>
+    </div>
+   <!-- Contact Us -->
+    <section id="contact" class="contact">
+
+        <h2>Contact Us</h2>
+
+        <p>Phone: 9699760896</p>
+
+        <p>Email: bloodportal@example.com</p>
+
+        <p>
+            Address: Shri Sant Gajanan Maharaj
+            College of Engineering, Shegaon
+        </p>
     </section>
-    <h3>Did You Know?</h3>
-
-    <ul>
-        <li>One donation can save up to three lives.</li>
-        <li>Donating takes about 10 to 15 minutes.</li>
-        <li>Your body replaces donated blood.</li>
-    </ul>
-</section>
-
-<!-- Contact -->
-<section id="contact">
-    <h2>Contact Us</h2>
-
-    <p>Phone: 9699760896</p>
-    <p>Email: bloodportal@gmail.com</p>
-
-    <p>Address: Shri Sant Gajanan Maharaj
-    College of Engineering, Shegaon</p>
-</section>
-
-<!-- Registration Form -->
-<section id="register">
-    <h2>Register as a Blood Donor</h2>
-
-    <form onsubmit="return submitForm()">
-
-        <label>Full Name</label>
-        <input type="text" placeholder="Enter your name" required>
-
-        <label>Phone Number</label>
-        <input type="tel" placeholder="Enter mobile number"
-        pattern="[0-9]{10}" required>
-
-        <label>Age</label>
-        <input type="number" min="18" max="65" required>
-
-        <label>Blood Group</label>
-        <select required>
-            <option value="">Select</option>
-            <option>A+</option>
-            <option>A-</option>
-            <option>B+</option>
-            <option>B-</option>
-            <option>O+</option>
-            <option>O-</option>
-            <option>AB+</option>
-            <option>AB-</option>
-        </select>
-        <label>Email</label>
-        <input type="email" placeholder="Enter email" required>
-
-        <label>Weight (kg)</label>
-        <input type="number" min="1" placeholder="Enter weight" required>
-                                                                             
-        <label>Height (cm)</labe>
-        <input type="number" min="1" placeholder="Enter height" required>
-            <section id="calendar">
-    <h2>Select Camp Date</h2>
-    <input type="date">
-            </section>
-
-        <p>Donated blood before?</p>
-        <input type="radio" name="donate" value="Yes" required> Yes
-        <input type="radio" name="donate" value="No"> No
-
-        <p>Interested in donation certificate?</p>
-        <input type="radio" name="certificate" value="Yes" required> Yes
-        <input type="radio" name="certificate" value="No"> No
-        <br><br>
-        <button type="submit">Submit</button>
-
-    </form>
-</section>
-
+</main>
 <!-- Footer -->
 <footer>
-    Blood Donation Portal - College Mini Project
+    Blood Donation Portal - SSGMCE Blood Donation Camp@2026
 </footer>
-
 <!-- JavaScript -->
 <script>
+
 function submitForm() {
+
     alert("Registration Successful!");
+
     return false;
 }
 </script>
-
 </body>
 </html>
-
