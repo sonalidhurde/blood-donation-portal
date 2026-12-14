@@ -1,195 +1,749 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
+<meta charset="UTF-8">
 <title>Blood Donation Portal</title>
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<link href="https://fonts.googleapis.com/css2?family=Pacifico&display=swap" rel="stylesheet">
+
 <style>
-* { box-sizing: border-box; }
-body { font-family: "Times New Roman", Times, serif; font-size: 16px; color: #fdeff2; background-color: #1a0a12; margin: 0; }
-header { background-color: #2a1220; display: flex; align-items: center; justify-content: center; gap: 15px; padding: 15px; }
-header img { width: 80px; height: 80px; border-radius: 50%; object-fit: cover; }
-header h2 { color: #fdeff2; margin: 0; }
-nav { background-color: #12060d; text-align: center; padding: 15px; }
-nav a { color: #ffffff; margin: 6px; text-decoration: none; font-weight: bold; padding: 8px; display: inline-block; cursor: pointer; }
-nav a:hover, nav a.active { background-color: #ff4d6d; border-radius: 5px; }
-main { width: 95%; max-width: 900px; margin: 20px auto; }
-.page { display: none; }
-.page.show { display: block; }
-section { background-color: #4a1530; padding: 20px; border-radius: 10px; margin-bottom: 20px; }
-h2, h3 { color: #ff8fa3; }
-.stat { font-size: 48px; color: #ffffff; font-weight: bold; }
-.sidebar { background-color: #7a2e4d; padding: 20px; border-radius: 10px; margin-bottom: 20px; }
-input:not([type="radio"]), select { width: 100%; padding: 10px; margin: 8px 0; border: 1px solid #ff4d6d; border-radius: 5px; font-size: 16px; }
-input[type="radio"] { margin: 10px 5px; }
-button { background-color: #0099ff; color: #fff; padding: 10px 20px; border: none; border-radius: 5px; cursor: pointer; margin-right: 8px; font-size: 16px; }
-button:hover { background-color: #0077cc; }
-footer { background-color: #999999; color: #fff; text-align: center; padding: 15px; }
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    font-family: "Times New Roman", Times, serif;
+    color: #fdeff2;
+    background-color: #1a0a12;
+    margin: 0;
+    font-size: 16px;
+}
+
+header {
+    background-color: #2a1220;
+    color: #ffffff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 15px;
+    padding: 15px;
+}
+
+header img {
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+header h2 {
+    color: #fdeff2;
+    margin: 0;
+    font-size: 60px;
+}
+
+nav {
+    background-color: #12060d;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    padding: 15px;
+}
+
+nav a {
+    color: #ffffff;
+    margin: 6px 10px;
+    text-decoration: none;
+    font-weight: bold;
+    padding: 8px 12px;
+    cursor: pointer;
+}
+
+nav a:hover, nav a.active {
+    background-color: #ff4d6d;
+    color: white;
+    border-radius: 5px;
+}
+
+.page {
+    display: none;
+    width: 95%;
+    max-width: 1100px;
+    margin: 20px auto;
+}
+
+.page.active {
+    display: block;
+}
+
+section {
+    background-color: #4a1530;
+    padding: 20px;
+    border-radius: 10px;
+    margin: 0 0 20px;
+}
+
+h2, h3 {
+    color: #ff8fa3;
+}
+
+.hero {
+    text-align: center;
+    padding: 50px 20px;
+}
+
+.hero h2 {
+    font-size: 42px;
+    margin-top: 0;
+}
+
+.bottom-grid {
+    display: grid;
+    grid-template-columns: 4fr 1fr;
+    gap: 20px;
+}
+
+.bottom-grid section {
+    margin: 0;
+}
+
+.sidebar {
+    background-color: #7a2e4d;
+    color: #ffffff;
+    padding: 20px;
+    border-radius: 10px;
+    align-self: start;
+}
+
+input:not([type="radio"]), select {
+    width: 95%;
+    padding: 10px;
+    margin: 8px 0;
+    border: 1px solid #ff4d6d;
+    border-radius: 5px;
+}
+
+input[type="radio"] {
+    margin: 10px 5px;
+}
+
+.btn-center {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    margin-top: 15px;
+}
+
+button {
+    background-color: #ff4d6d;
+    color: white;
+    padding: 8px 18px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 15px;
+}
+
+button:hover {
+    background-color: #ffd6c9;
+    color: #4a1530;
+}
+
+.calendar-box {
+    max-width: 440px;
+    margin: 10px auto;
+    background-color: #2a1220;
+    padding: 15px;
+    border-radius: 10px;
+    text-align: center;
+}
+
+.calendar-box table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.calendar-box th, .calendar-box td {
+    padding: 8px 0;
+    text-align: center;
+}
+
+.calendar-box th {
+    color: #ff8fa3;
+}
+
+.calendar-box td.camp {
+    background-color: #ff4d6d;
+    font-weight: bold;
+    border-radius: 6px;
+}
+
+.calendar-box td.selectable {
+    cursor: pointer;
+}
+
+.calendar-box td.selected {
+    background-color: #ffd166;
+    color: #4a1530;
+}
+
+.cal-title {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 10px;
+}
+
+.info-box {
+    background-color: #7a2e4d;
+    padding: 12px;
+    border-radius: 8px;
+    max-width: 440px;
+    margin: 10px auto;
+    text-align: center;
+}
+
+.error {
+    color: #ffd166;
+    font-weight: bold;
+}
+
+#successMsg {
+    text-align: center;
+    margin-top: 20px;
+}
+
+.donor-name {
+    color: #ffd166;
+    font-family: 'Pacifico', cursive;
+    font-size: 36px;
+    text-shadow: 0 0 12px #ff4d6d;
+}
+
+.confetti {
+    position: fixed;
+    top: -10px;
+    width: 10px;
+    height: 10px;
+    z-index: 999;
+    pointer-events: none;
+    animation-name: fall;
+    animation-timing-function: linear;
+}
+
+@keyframes fall {
+    to { transform: translateY(110vh) rotate(720deg); }
+}
+
+/* Admin table */
+.table-wrap {
+    overflow-x: auto;
+}
+
+table.donors {
+    border-collapse: collapse;
+    width: 100%;
+    background-color: #2a1220;
+}
+
+table.donors th, table.donors td {
+    border: 1px solid #7a2e4d;
+    padding: 8px;
+    text-align: left;
+    font-size: 14px;
+}
+
+table.donors th {
+    background-color: #7a2e4d;
+    color: #ffffff;
+}
+
+footer {
+    background-color: #2a1220;
+    color: white;
+    text-align: center;
+    padding: 15px;
+}
+
+footer a {
+    color: #ffd6c9;
+    cursor: pointer;
+}
+
+@media (max-width: 992px) {
+    .bottom-grid {
+        grid-template-columns: 1fr;
+    }
+    header h2 {
+        font-size: 40px;
+    }
+}
+
+@media (max-width: 600px) {
+    header {
+        flex-wrap: wrap;
+    }
+    header h2 {
+        font-size: 30px;
+    }
+    section {
+        padding: 15px;
+    }
+}
+
 </style>
 </head>
+
 <body>
 
 <header>
-<img src="logo.jpg" alt="Logo" onerror="this.style.display='none'">
-<h2>Blood Donation Portal</h2>
+    <img src="C:\Users\ASUS\OneDrive\Desktop\csl tec\Blood transfusion Organ donation logo png image.png" alt="Blood Donation Logo" onerror="this.style.display='none'">
+    <h2>Blood Donation Portal</h2>
 </header>
 
-<nav>
-<a onclick="showPage('home')" id="nav-home" class="active">Home</a>
-<a onclick="showPage('about')" id="nav-about">About</a>
-<a onclick="showPage('requirements')" id="nav-requirements">Requirements</a>
-<a onclick="showPage('camps')" id="nav-camps">Camp Dates</a>
-<a onclick="showPage('contact')" id="nav-contact">Contact Us</a>
-<a onclick="showPage('register')" id="nav-register">Register</a>
+<nav id="navbar">
+    <a onclick="showPage('home')" id="nav-home" class="active">Home</a>
+    <a onclick="showPage('about')" id="nav-about">About</a>
+    <a onclick="showPage('requirements')" id="nav-requirements">Requirements</a>
+    <a onclick="showPage('camps')" id="nav-camps">Camp Dates</a>
+    <a onclick="showPage('contact')" id="nav-contact">Contact Us</a>
+    <a onclick="showPage('register')" id="nav-register">Register</a>
 </nav>
 
 <main>
 
-<!-- HOME -->
-<div class="page show" id="home">
-<section>
-<h2>Donate Blood, Save Lives.</h2>
-<p>One donation can save up to three lives. Register as a donor today!</p>
-</section>
-<section style="text-align:center;">
-<h3>Total Registered Donors</h3>
-<div class="stat" id="count1">0</div>
-</section>
-<div class="sidebar">
-<h3>Did You Know?</h3>
-<ul>
-<li>One donation can save up to three lives.</li>
-<li>Donating takes about 10 to 15 minutes.</li>
-<li>Your body replaces donated blood.</li>
-</ul>
-</div>
-</div>
+    <div class="page active" id="page-home">
+        <section class="hero">
+            <h2>Donate Blood, Save Lives.</h2>
+            <p>One donation can save up to three lives. Register as a donor today!</p>
+            <button onclick="showPage('register')">Register Now</button>
+        </section>
 
-<!-- ABOUT -->
-<div class="page" id="about">
-<section>
-<h2>About Us</h2>
-<p>The Blood Donation Portal connects people who want to donate blood with those who need it. It helps patients find donors quickly.</p>
-</section>
-</div>
+        <section>
+            <h3>Did You Know?</h3>
+            <ul>
+                <li>One donation can save up to three lives.</li>
+                <li>Donating takes about 10 to 15 minutes.</li>
+                <li>Your body replaces donated blood.</li>
+            </ul>
+        </section>
+    </div>
 
-<!-- REQUIREMENTS -->
-<div class="page" id="requirements">
-<section>
-<h2>Requirements to Donate</h2>
-<ul>
-<li>Age between 18 and 65 years</li>
-<li>Weight at least 45 kg</li>
-<li>Healthy and free from fever</li>
-<li>At least 3 months gap since last donation</li>
-<li>Haemoglobin level of 12.5 g/dL or more</li>
-</ul>
-</section>
-</div>
+    <div class="page" id="page-about">
+        <section>
+            <h2>About Us</h2>
+            <p>
+                The Blood Donation Portal connects people who want to donate blood
+                with those who need it. It helps patients find donors quickly.
+            </p>
+        </section>
+    </div>
 
-<!-- CAMP DATES -->
-<div class="page" id="camps">
-<section>
-<h2>Upcoming Blood Donation Camps 📅</h2>
-<ul>
-<li><b>20 Dec 2026</b> - College Campus, 10 AM to 4 PM</li>
-<li><b>15 Jan 2027</b> - Shegaon, 10 AM to 4 PM</li>
-<li><b>14 Jun 2027</b> - World Blood Donor Day Camp</li>
-</ul>
-</section>
-</div>
+    <div class="page" id="page-requirements">
+        <section>
+            <h2>Requirements to Donate</h2>
+            <ul>
+                <li>Age between 18 and 65 years</li>
+                <li>Weight at least 45 kg</li>
+                <li>Healthy and free from fever</li>
+                <li>At least 3 months gap since last donation</li>
+                <li>Haemoglobin level of 12.5 g/dL or more</li>
+            </ul>
+        </section>
+    </div>
 
-<!-- CONTACT -->
-<div class="page" id="contact">
-<section>
-<h2>Contact Us</h2>
-<p>Phone: 9699760896</p>
-<p>Email: bloodportal@example.com</p>
-<p>Address: Shri Sant Gajanan Maharaj College of Engineering, Shegaon</p>
-</section>
-</div>
+    <div class="page" id="page-camps">
+        <section>
+            <h2>Upcoming Blood Donation Camps 📅</h2>
+            <p style="text-align:center">Highlighted dates have a camp. Click a date to see details.</p>
 
-<!-- REGISTER -->
-<div class="page" id="register">
-<section>
-<h2>Register as a Blood Donor</h2>
-<form id="donorForm">
-<label>Full Name</label>
-<input type="text" name="name" placeholder="Enter your name" required>
+            <div class="calendar-box" id="calendarView"></div>
+            <div class="info-box" id="campInfo">Select a highlighted date.</div>
 
-<label>Phone Number</label>
-<input type="tel" name="phone" placeholder="Enter mobile number" pattern="[0-9]{10}" required>
+            <h3>All camps</h3>
+            <ul>
+                <li><b>20 Dec 2026</b> - College Campus, 10 AM to 4 PM</li>
+                <li><b>15 Jan 2027</b> - Shegaon, 10 AM to 4 PM</li>
+                <li><b>14 Jun 2027</b> - World Blood Donor Day Camp</li>
+            </ul>
+        </section>
+    </div>
 
-<label>Age</label>
-<input type="number" name="age" min="18" max="65" required>
+    <div class="page" id="page-contact">
+        <section>
+            <h2>Contact Us</h2>
+            <p>Phone: 9595376464<br>
+		      9699760896<br>
+		      9359483010</p>
+            <p>Email: sparihar2306@gmail.com</p>
+            <p>Address: Shri Sant Gajanan Maharaj College of Engineering, Shegaon</p>
+        </section>
+    </div>
 
-<label>Blood Group</label>
-<select name="bloodGroup" required>
-<option value="">Select</option>
-<option>A+</option><option>A-</option><option>B+</option><option>B-</option>
-<option>O+</option><option>O-</option><option>AB+</option><option>AB-</option>
-</select>
+    <div class="page" id="page-register">
+        <div class="bottom-grid">
 
-<label>Email</label>
-<input type="email" name="email" placeholder="Enter email" required>
+            <section id="register">
+                <h2>Register as a Blood Donor</h2>
 
-<label>Weight (kg)</label>
-<input type="number" name="weight" min="45" placeholder="Minimum 45 kg" required>
+                <form id="donorForm" onsubmit="return submitForm()">
 
-<label>Height (cm)</label>
-<input type="number" name="height" min="1" placeholder="Enter height" required>
+                    <label>Full Name</label><br>
+                    <input type="text" id="name" placeholder="Enter your name" required><br>
 
-<p>Donated blood before?</p>
-<input type="radio" name="donatedBefore" value="Yes" required> Yes
-<input type="radio" name="donatedBefore" value="No"> No
+                    <label>Phone Number</label><br>
+                    <input type="tel" id="phone" placeholder="Enter mobile number" pattern="[0-9]{10}" required><br>
 
-<p>Interested in donation certificate?</p>
-<input type="radio" name="certificate" value="Yes" required> Yes
-<input type="radio" name="certificate" value="No"> No
+                    <label>Age</label><br>
+                    <input type="number" id="age" min="18" max="65" required><br>
 
-<label>Select Camp Date</label>
-<input type="date" name="campDate" required>
+                    <label>Blood Group</label><br>
+                    <select id="bloodgroup" required>
+                        <option value="">Select</option>
+                        <option>A+</option>
+                        <option>A-</option>
+                        <option>B+</option>
+                        <option>B-</option>
+                        <option>O+</option>
+                        <option>O-</option>
+                        <option>AB+</option>
+                        <option>AB-</option>
+                    </select><br>
 
-<h3>Total Registered: <span id="count2">0</span></h3>
-<button type="submit">Submit</button>
-<button type="reset">Reset</button>
-</form>
-</section>
-</div>
+                    <label>Email</label><br>
+                    <input type="email" id="email" placeholder="Enter email" required><br>
+
+                    <label>Weight (kg)</label><br>
+                    <input type="number" id="weight" min="45" placeholder="Enter weight" required><br>
+
+                    <label>Height (cm)</label><br>
+                    <input type="number" id="height" min="1" placeholder="Enter height" required><br>
+
+                    <p>Donated blood before?</p>
+                    <input type="radio" name="donate" value="Yes" required> Yes
+                    <input type="radio" name="donate" value="No"> No<br>
+
+                    <p>Interested in donation certificate?</p>
+                    <input type="radio" name="certificate" value="Yes" required> Yes
+                    <input type="radio" name="certificate" value="No"> No
+
+                    <h3>Select Camp Date</h3>
+                    <div class="calendar-box" id="calendarPick"></div>
+                    <p id="campLabel" style="text-align:center">No date selected</p>
+                    <p id="campError" class="error" style="text-align:center"></p>
+                    <input type="hidden" id="campdate">
+
+                    <div class="btn-center">
+                        <button type="submit">Submit</button>
+                        <button type="reset" onclick="resetCampChoice()">Reset</button>
+                    </div>
+                </form>
+
+                <div id="successMsg"></div>
+            </section>
+
+            <aside class="sidebar">
+                <h3>Did You Know?</h3>
+                <ul>
+                    <li>One donation can save up to three lives.</li>
+                    <li>Donating takes about 10 to 15 minutes.</li>
+                    <li>Your body replaces donated blood.</li>
+                </ul>
+            </aside>
+
+        </div>
+    </div>
+
+    <div class="page" id="page-admin">
+        <section>
+            <h2>Registered Donors (<span id="donorCount">0</span>)</h2>
+            <button onclick="downloadCSV()">Download CSV</button>
+            <button onclick="clearAll()">Delete All</button>
+            <div class="table-wrap" style="margin-top:15px">
+                <table class="donors">
+                    <thead>
+                        <tr>
+                            <th>#</th><th>Name</th><th>Phone</th><th>Email</th><th>Age</th>
+                            <th>Blood Group</th><th>Weight</th><th>Height</th>
+                            <th>Donated Before</th><th>Certificate</th><th>Camp Date</th>
+                            <th>Registered At</th>
+                        </tr>
+                    </thead>
+                    <tbody id="donorRows"></tbody>
+                </table>
+            </div>
+        </section>
+    </div>
 
 </main>
 
-<footer>Blood Donation Portal - SSGMCE Blood Donation Camp@2026</footer>
+<footer>
+    Blood Donation Portal - SSGMCE Blood Donation Camp@2026 |
+    <a onclick="openAdmin()">Owner Login</a>
+</footer>
 
 <script>
-var donors = JSON.parse(localStorage.getItem("donors") || "[]");
 
-function updateCount() {
-  document.getElementById("count1").textContent = donors.length;
-  document.getElementById("count2").textContent = donors.length;
+var ADMIN_PASSWORD = "admin123";      
+
+var campDates = {
+    "2026-12-20": "College Campus, 10 AM to 4 PM",
+    "2027-01-15": "Shegaon, 10 AM to 4 PM",
+    "2027-06-14": "World Blood Donor Day Camp"
+};
+
+var monthNames = ["January", "February", "March", "April", "May", "June",
+                  "July", "August", "September", "October", "November", "December"];
+
+var selectedDate = "";                
+var calState = {};                    function showPage(name) {
+    var pages = document.getElementsByClassName("page");
+    for (var i = 0; i < pages.length; i++) {
+        pages[i].classList.remove("active");
+    }
+    document.getElementById("page-" + name).classList.add("active");
+
+    var links = document.querySelectorAll("nav a");
+    for (var j = 0; j < links.length; j++) {
+        links[j].classList.remove("active");
+    }
+    var link = document.getElementById("nav-" + name);
+    if (link) {
+        link.classList.add("active");
+    }
+    window.scrollTo(0, 0);
 }
-updateCount();
 
-function showPage(id) {
-  var pages = document.querySelectorAll(".page");
-  var links = document.querySelectorAll("nav a");
-  for (var i = 0; i < pages.length; i++) pages[i].classList.remove("show");
-  for (var j = 0; j < links.length; j++) links[j].classList.remove("active");
-  document.getElementById(id).classList.add("show");
-  document.getElementById("nav-" + id).classList.add("active");
-  window.scrollTo(0, 0);
+function buildCalendar(id, selectable) {
+    if (!calState[id]) {
+        var now = new Date();
+        calState[id] = { month: now.getMonth(), year: now.getFullYear() };
+    }
+    var month = calState[id].month;
+    var year = calState[id].year;
+
+    var firstDay = new Date(year, month, 1).getDay();        // weekday of the 1st
+    var totalDays = new Date(year, month + 1, 0).getDate();  // days in the month
+
+    var html = "<div class='cal-title'>" +
+        "<button type='button' onclick=\"moveCalendar('" + id + "', -1, " + selectable + ")\">&#9664;</button>" +
+        "<strong>" + monthNames[month] + " " + year + "</strong>" +
+        "<button type='button' onclick=\"moveCalendar('" + id + "', 1, " + selectable + ")\">&#9654;</button>" +
+        "</div>";
+
+    html += "<table><tr><th>Sun</th><th>Mon</th><th>Tue</th><th>Wed</th>" +
+            "<th>Thu</th><th>Fri</th><th>Sat</th></tr><tr>";
+
+    for (var i = 0; i < firstDay; i++) {
+        html += "<td></td>";                                  // empty cells before day 1
+    }
+
+    for (var d = 1; d <= totalDays; d++) {
+        var key = year + "-" + String(month + 1).padStart(2, "0") + "-" + String(d).padStart(2, "0");
+        var cls = "";
+        var click = "";
+
+        if (campDates[key]) {
+            cls = "camp";
+            if (selectable) {
+                cls += " selectable";
+                click = " onclick=\"pickDate('" + key + "')\"";
+            } else {
+                click = " style='cursor:pointer' onclick=\"showCampInfo('" + key + "')\"";
+            }
+            if (selectable && key === selectedDate) {
+                cls += " selected";
+            }
+        }
+        html += "<td class='" + cls + "'" + click + ">" + d + "</td>";
+
+        if ((firstDay + d) % 7 === 0) {
+            html += "</tr><tr>";                              // new row after Saturday
+        }
+    }
+    html += "</tr></table>";
+
+    document.getElementById(id).innerHTML = html;
 }
 
-document.getElementById("donorForm").addEventListener("submit", function (e) {
-  e.preventDefault();
-  var data = {};
-  new FormData(this).forEach(function (value, key) { data[key] = value; });
-  donors.push(data);
-  localStorage.setItem("donors", JSON.stringify(donors));
-  updateCount();
-  alert("Registration Successful! Thank you for your support.");
-  this.reset();
-});
+function moveCalendar(id, step, selectable) {
+    calState[id].month += step;
+    if (calState[id].month > 11) { calState[id].month = 0; calState[id].year++; }
+    if (calState[id].month < 0) { calState[id].month = 11; calState[id].year--; }
+    buildCalendar(id, selectable);
+}
+
+function formatDate(key) {
+    var p = key.split("-");
+    return parseInt(p[2]) + " " + monthNames[parseInt(p[1]) - 1] + " " + p[0];
+}
+
+function showCampInfo(key) {
+    document.getElementById("campInfo").innerHTML =
+        "<b>" + formatDate(key) + "</b> - " + campDates[key] + "<br><br>" +
+        "<button onclick=\"goRegister('" + key + "')\">Register for this camp</button>";
+}
+
+function goRegister(key) {
+    selectedDate = key;
+    updateCampChoice();
+    showPage("register");
+}
+
+/* Register page: choose a camp date */
+function pickDate(key) {
+    selectedDate = key;
+    updateCampChoice();
+}
+
+function updateCampChoice() {
+    document.getElementById("campdate").value = selectedDate;
+    if (selectedDate) {
+        document.getElementById("campLabel").textContent =
+            "Selected: " + formatDate(selectedDate) + " - " + campDates[selectedDate];
+        document.getElementById("campError").textContent = "";
+    } else {
+        document.getElementById("campLabel").textContent = "No date selected";
+    }
+    buildCalendar("calendarPick", true);
+}
+
+function resetCampChoice() {
+    selectedDate = "";
+    updateCampChoice();
+    document.getElementById("successMsg").innerHTML = "";
+}
+
+function celebrate() {
+    var colors = ["#ff4d6d", "#ffd166", "#ff8fa3", "#ffffff", "#06d6a0", "#4cc9f0"];
+    for (var i = 0; i < 80; i++) {
+        let piece = document.createElement("div");
+        piece.className = "confetti";
+        piece.style.left = Math.random() * 100 + "vw";
+        piece.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+        piece.style.animationDuration = (2 + Math.random() * 3) + "s";
+        document.body.appendChild(piece);
+        setTimeout(function () { piece.remove(); }, 5500);
+    }
+}
+
+function submitForm() {
+
+    if (selectedDate === "") {
+        document.getElementById("campError").textContent = "Please pick a camp date from the calendar.";
+        return false;
+    }
+
+    var name = document.getElementById("name").value.trim();
+
+    var donor = {
+        name: name,
+        phone: document.getElementById("phone").value,
+        email: document.getElementById("email").value,
+        age: document.getElementById("age").value,
+        bloodGroup: document.getElementById("bloodgroup").value,
+        weight: document.getElementById("weight").value,
+        height: document.getElementById("height").value,
+        donated: document.querySelector("input[name='donate']:checked").value,
+        certificate: document.querySelector("input[name='certificate']:checked").value,
+        camp: selectedDate,
+        time: new Date().toLocaleString("en-IN")
+    };
+
+    var donors = JSON.parse(localStorage.getItem("donors")) || [];
+    donors.push(donor);
+    localStorage.setItem("donors", JSON.stringify(donors));
+
+    var box = document.getElementById("successMsg");
+    box.innerHTML = "";                                        
+    var line1 = document.createElement("p");
+    line1.textContent = "Registration Successful!";
+    line1.style.color = "#06d6a0";
+    line1.style.fontSize = "22px";
+    line1.style.fontWeight = "bold";
+
+    var nameEl = document.createElement("span");
+    nameEl.className = "donor-name";
+    nameEl.textContent = "Thank you, " + name + "! 🎉";       
+    var line2 = document.createElement("p");
+    line2.textContent = "See you at the camp on " + formatDate(selectedDate) + ".";
+    line2.style.color = "#ffd6c9";
+    line2.style.fontStyle = "italic";
+
+    box.appendChild(line1);
+    box.appendChild(nameEl);
+    box.appendChild(line2);
+    box.scrollIntoView({ behavior: "smooth" });
+
+    celebrate();
+
+    document.getElementById("donorForm").reset();
+    selectedDate = "";
+    updateCampChoice();
+
+    return false;                                              
+}
+
+function openAdmin() {
+    var pass = prompt("Enter owner password:");
+    if (pass === Sunidhi2306) {
+        showAdmin();
+        showPage("admin");
+    } else if (pass !== Sunidhi2306) {
+        alert("Wrong password.");
+    }
+}
+
+function showAdmin() {
+    var donors = JSON.parse(localStorage.getItem("donors")) || [];
+    var tbody = document.getElementById("donorRows");
+    tbody.innerHTML = "";
+    document.getElementById("donorCount").textContent = donors.length;
+
+    for (var i = 0; i < donors.length; i++) {
+        var d = donors[i];
+        var values = [i + 1, d.name, d.phone, d.email, d.age, d.bloodGroup,
+                      d.weight, d.height, d.donated, d.certificate,
+                      formatDate(d.camp), d.time];
+        var tr = document.createElement("tr");
+        for (var j = 0; j < values.length; j++) {
+            var td = document.createElement("td");
+            td.textContent = values[j];                        
+            tr.appendChild(td);
+        }
+        tbody.appendChild(tr);
+    }
+}
+
+function clearAll() {
+    if (confirm("Delete all registrations?")) {
+        localStorage.removeItem("donors");
+        showAdmin();
+    }
+}
+
+function downloadCSV() {
+    var donors = JSON.parse(localStorage.getItem("donors")) || [];
+    var csv = "Name,Phone,Email,Age,Blood Group,Weight,Height,Donated Before,Certificate,Camp Date,Registered At\n";
+    for (var i = 0; i < donors.length; i++) {
+        var d = donors[i];
+        csv += [d.name, d.phone, d.email, d.age, d.bloodGroup, d.weight, d.height,
+                d.donated, d.certificate, d.camp, d.time]
+               .map(function (v) { return '"' + String(v).replace(/"/g, '""') + '"'; })
+               .join(",") + "\n";
+    }
+    var link = document.createElement("a");
+    link.href = URL.createObjectURL(new Blob([csv], { type: "text/csv" }));
+    link.download = "donors.csv";
+    link.click();
+}
+buildCalendar("calendarView", false);
+buildCalendar("calendarPick", true);
+
 </script>
 
 </body>
-</html>
+  </html>
