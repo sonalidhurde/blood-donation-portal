@@ -341,8 +341,10 @@ footer {
                 <section id="calendar">
                     <h2>Select Camp Date</h2>
                     <input type="date">
-                </section>
 
+<h3>Total Registered Students:
+    <span id="count">0</span>
+						</h3>
                 <button type="submit">Submit</button>
 <button type ="reset">Reset</button>
             </form>
@@ -403,6 +405,21 @@ function submitForm() {
 
 }
 
+</script>
+	<script>
+let total = 0;
+
+document.querySelector("form").addEventListener("submit", function(e) {
+    e.preventDefault();
+
+    total++;
+
+    document.getElementById("count").innerHTML = total;
+
+    alert("Registration Successful!");
+
+    this.reset();
+});
 </script>
 
 </body>
